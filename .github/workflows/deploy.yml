@@ -97,6 +97,23 @@ jobs:
             ADMIN_TOKEN_SECRET=$ADMIN_TOKEN_SECRET
             EOF
 
+      - name: Install Docker and AWS CLI
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            sudo apt-get update && sudo apt-get install -y docker.io docker-compose-v2
+            sudo systemctl enable --now docker
+            sudo usermod -aG docker $USER
+            sudo apt update && sudo apt install -y curl unzip
+            curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+            unzip awscliv2.zip
+            sudo ./aws/install
+            aws --version
+            rm -rf awscliv2.zip aws/
+
       - name: Pull images and start containers on EC2
         uses: appleboy/ssh-action@v1.0.3
         with:
