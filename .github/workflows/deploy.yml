@@ -49,7 +49,7 @@ jobs:
         run: |
           cat <<EOF > src/environments/environment.ts
           export const environment = {
-            apiUrl: 'http://exp-backend-alb-1475032060.ap-south-1.elb.amazonaws.com'
+            apiUrl: 'http://exp-backend-alb-1461173216.ap-south-1.elb.amazonaws.com'
           };
           EOF
 
@@ -66,5 +66,5 @@ jobs:
         run: |
           aws ecs update-service \
             --cluster exp-backend-ecs-cluster \
-            --service exp-backend-td-service-ozlfk59i \
+            --service exp-backend-td-service-zga78id3 \
             --force-new-deployment
